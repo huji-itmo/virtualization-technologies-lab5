@@ -71,3 +71,15 @@ header button,#tabs button{padding:10px;font-size:13px}
 #track span{font-size:11px}
 dialog{padding:18px}
 }
+.inside {
+  border-left: 3px solid #ff692f;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.inside h3 {
+  margin: 24px 0 10px;
+  line-height: 1.3;
+}
+.inside p:last-child {
+  color: #242522;
+}
