@@ -1,0 +1,61 @@
+* Applying /usr/lib/sysctl.d/10-coredump-debian.conf ...
+* Applying /usr/lib/sysctl.d/10-pve-ct-inotify-limits.conf ...
+* Applying /usr/lib/sysctl.d/10-pve.conf ...
+* Applying /usr/lib/sysctl.d/50-default.conf ...
+* Applying /usr/lib/sysctl.d/50-pid-max.conf ...
+* Applying /etc/sysctl.d/99-pve-lab.conf ...
+* Applying /usr/lib/sysctl.d/pve-firewall.conf ...
+kernel.core_pattern = core
+fs.inotify.max_queued_events = 8388608
+fs.inotify.max_user_instances = 65536
+fs.inotify.max_user_watches = 4194304
+vm.max_map_count = 262144
+net.ipv4.neigh.default.gc_thresh3 = 8192
+net.ipv6.neigh.default.gc_thresh3 = 8192
+kernel.keys.maxkeys = 2000
+net.bridge.bridge-nf-call-ip6tables = 0
+net.bridge.bridge-nf-call-iptables = 0
+net.bridge.bridge-nf-call-arptables = 0
+net.bridge.bridge-nf-filter-vlan-tagged = 0
+net.ipv4.igmp_link_local_mcast_reports = 0
+fs.aio-max-nr = 1048576
+kernel.sysrq = 0x01b6
+kernel.core_uses_pid = 1
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.enp1s0.rp_filter = 2
+net.ipv4.conf.enp2s0.rp_filter = 2
+net.ipv4.conf.lo.rp_filter = 2
+net.ipv4.conf.vmbr0.rp_filter = 2
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.enp1s0.accept_source_route = 0
+net.ipv4.conf.enp2s0.accept_source_route = 0
+net.ipv4.conf.lo.accept_source_route = 0
+net.ipv4.conf.vmbr0.accept_source_route = 0
+net.ipv4.conf.default.promote_secondaries = 1
+net.ipv4.conf.enp1s0.promote_secondaries = 1
+net.ipv4.conf.enp2s0.promote_secondaries = 1
+net.ipv4.conf.lo.promote_secondaries = 1
+net.ipv4.conf.vmbr0.promote_secondaries = 1
+net.ipv4.ping_group_range = 0 2147483647
+net.core.default_qdisc = fq_codel
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+fs.protected_regular = 2
+fs.protected_fifos = 1
+vm.max_map_count = 1048576
+kernel.pid_max = 4194304
+net.ipv4.ip_forward = 1
+net.ipv4.conf.all.rp_filter = 2
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             
+enp2s0           DOWN           
+vmbr0            UP             192.168.122.242/24 fe80::5054:ff:fe05:1/64 
+vmbr1            DOWN           10.10.10.1/24 
+default via 192.168.122.1 dev vmbr0 proto kernel onlink 
+10.10.10.0/24 dev vmbr1 proto kernel scope link src 10.10.10.1 linkdown 
+192.168.122.0/24 dev vmbr0 proto kernel scope link src 192.168.122.242 
+net.ipv4.ip_forward = 1
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
+pve-manager/9.1.1/42db4a6cf33dac83 (running kernel: 6.17.2-1-pve)
+crw-rw---- 1 root kvm 10, 232 Dec 23 18:50 /dev/kvm

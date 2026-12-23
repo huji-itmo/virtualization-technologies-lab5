@@ -1,0 +1,8 @@
++ whoami
+david
++ hostname
+debian-lab5
++ id
+uid=1000(david) gid=1000(david) groups=1000(david),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev)
++ printf 'SSH_CONNECTION=%s\n' '10.10.10.254 42578 10.10.10.10 22'
+SSH_CONNECTION=10.10.10.254 42578 10.10.10.10 22

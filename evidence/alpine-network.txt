@@ -1,0 +1,59 @@
+3.24.4
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if7: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/ether bc:24:11:46:15:b6 brd ff:ff:ff:ff:ff:ff
+    inet 10.10.10.20/24 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::be24:11ff:fe46:15b6/64 scope link 
+       valid_lft forever preferred_lft forever
+default via 10.10.10.1 dev eth0  metric 1 onlink 
+10.10.10.0/24 dev eth0 scope link  src 10.10.10.20 
+PING 10.10.10.1 (10.10.10.1): 56 data bytes
+64 bytes from 10.10.10.1: seq=0 ttl=64 time=0.073 ms
+64 bytes from 10.10.10.1: seq=1 ttl=64 time=0.091 ms
+64 bytes from 10.10.10.1: seq=2 ttl=64 time=0.080 ms
+64 bytes from 10.10.10.1: seq=3 ttl=64 time=0.080 ms
+
+--- 10.10.10.1 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.073/0.081/0.091 ms
+PING 77.88.8.8 (77.88.8.8): 56 data bytes
+64 bytes from 77.88.8.8: seq=0 ttl=52 time=28.860 ms
+64 bytes from 77.88.8.8: seq=1 ttl=52 time=15.076 ms
+64 bytes from 77.88.8.8: seq=2 ttl=52 time=30.439 ms
+64 bytes from 77.88.8.8: seq=3 ttl=52 time=14.199 ms
+
+--- 77.88.8.8 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 14.199/22.143/30.439 ms
+PING ya.ru (5.255.255.242): 56 data bytes
+64 bytes from 5.255.255.242: seq=0 ttl=52 time=12.049 ms
+64 bytes from 5.255.255.242: seq=1 ttl=52 time=12.575 ms
+64 bytes from 5.255.255.242: seq=2 ttl=52 time=28.807 ms
+64 bytes from 5.255.255.242: seq=3 ttl=52 time=12.222 ms
+
+--- ya.ru ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 12.049/16.413/28.807 ms
+OK: 10.3 MiB in 35 packages
+traceroute to 77.88.8.8 (77.88.8.8), 15 hops max, 60 byte packets
+ 1  10.10.10.1 (10.10.10.1)  0.028 ms  0.011 ms  0.010 ms
+ 2  192.168.122.1 (192.168.122.1)  0.112 ms  0.077 ms  0.054 ms
+ 3  192.168.1.1 (192.168.1.1)  7.730 ms  7.704 ms  7.681 ms
+ 4  * * *
+ 5  Router.sknt.ru (93.100.0.76)  7.552 ms  7.524 ms  7.496 ms
+ 6  AGG-M.GW1.sknt.ru (93.100.0.169)  7.470 ms  4.092 ms  4.060 ms
+ 7  K12-CORE (93.100.0.46)  4.038 ms  4.019 ms  4.483 ms
+ 8  * K12-CORE (185.37.128.144)  6.129 ms  6.099 ms
+ 9  87.248.235.122.pool.sknt.ru (87.248.235.122)  6.076 ms  6.053 ms  6.030 ms
+10  * * *
+11  * * *
+12  * * *
+13  * * *
+14  * * *
+15  * * *

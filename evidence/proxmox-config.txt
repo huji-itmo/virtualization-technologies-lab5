@@ -1,0 +1,33 @@
+auto lo
+iface lo inet loopback
+
+iface enp1s0 inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+	address 192.168.122.242/24
+	gateway 192.168.122.1
+	bridge-ports enp1s0
+	bridge-stp off
+	bridge-fd 0
+
+iface enp2s0 inet manual
+
+
+source /etc/network/interfaces.d/*
+
+auto vmbr1
+iface vmbr1 inet static
+    address 10.10.10.1/24
+    bridge-ports enp2s0
+    bridge-stp off
+    bridge-fd 0
+    post-up iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
+    post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
+pve-manager/9.1.1/42db4a6cf33dac83 (running kernel: 6.17.2-1-pve)
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+Name             Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local             dir     active        12278920         3810356         7823036   31.03%
+local-lvm     lvmthin     active        48750592               0        48750592    0.00%

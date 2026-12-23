@@ -1,0 +1,63 @@
+Password:
++ apt update
+
+Hit:1 http://security.debian.org/debian-security trixie-security InRelease
+
+Hit:2 http://deb.debian.org/debian trixie InRelease
+
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+
+9 packages can be upgraded. Run 'apt list --upgradable' to see them.
++ apt install -y openssh-server traceroute
+
+openssh-server is already the newest version (1:10.0p1-7+deb13u4).
+traceroute is already the newest version (1:2.1.6-1).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 9
++ systemctl enable --now ssh
+Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
++ systemctl status ssh --no-pager
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-23 19:01:49 MSK; 28s ago
+ Invocation: 119b6c38fcab484daedde14909f4b85d
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+   Main PID: 611 (sshd)
+      Tasks: 1 (limit: 2317)
+     Memory: 12.9M (peak: 16.3M)
+        CPU: 339ms
+     CGroup: /system.slice/ssh.service
+             └─611 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 23 19:02:07 debian-lab5 sshd-session[677]: Accepted publickey for david …Cz4
+Dec 23 19:02:07 debian-lab5 sshd-session[677]: pam_unix(sshd:session): sessi…=0)
+Dec 23 19:02:07 debian-lab5 sshd-session[677]: pam_unix(sshd:session): sessi…vid
+Dec 23 19:02:10 debian-lab5 sshd-session[692]: Accepted publickey for david …Cz4
+Dec 23 19:02:10 debian-lab5 sshd-session[692]: pam_unix(sshd:session): sessi…=0)
+Dec 23 19:02:11 debian-lab5 sshd-session[710]: Accepted publickey for david …Cz4
+Dec 23 19:02:11 debian-lab5 sshd-session[710]: pam_unix(sshd:session): sessi…=0)
+Dec 23 19:02:11 debian-lab5 sshd-session[710]: pam_unix(sshd:session): sessi…vid
+Dec 23 19:02:12 debian-lab5 sshd-session[722]: Accepted publickey for david …Cz4
+Dec 23 19:02:12 debian-lab5 sshd-session[722]: pam_unix(sshd:session): sessi…=0)
+Hint: Some lines were ellipsized, use -l to show in full.
++ ss -tlnp
++ grep :22
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=611,fd=6))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=611,fd=7))
++ traceroute -I -w 1 -m 20 77.88.8.8
+traceroute to 77.88.8.8 (77.88.8.8), 20 hops max, 60 byte packets
+ 1  10.10.10.1 (10.10.10.1)  0.120 ms  0.093 ms  0.083 ms
+ 2  192.168.122.1 (192.168.122.1)  0.204 ms  0.134 ms  0.138 ms
+ 3  192.168.1.1 (192.168.1.1)  7.024 ms  6.930 ms  6.925 ms
+ 4  * * *
+ 5  Router.sknt.ru (93.100.0.76)  6.907 ms  6.902 ms  6.898 ms
+ 6  AGG-M.GW1.sknt.ru (93.100.0.169)  6.894 ms  9.437 ms  9.042 ms
+ 7  K12-CORE (93.100.0.46)  8.765 ms  19.847 ms  19.738 ms
+ 8  * K12-CORE (185.37.128.144)  9.722 ms  9.438 ms
+ 9  87.248.235.122.pool.sknt.ru (87.248.235.122)  9.405 ms  9.393 ms  9.203 ms
+10  * * *
+11  * * *
+12  dns.yandex.ru (77.88.8.8)  20.080 ms  13.492 ms  14.541 ms
+Connection to 10.10.10.10 closed.

@@ -1,0 +1,6 @@
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp1s0           UP             52:54:00:05:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp2s0           DOWN           52:54:00:05:00:02 <BROADCAST,MULTICAST> 
+vmbr0            UP             52:54:00:05:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+77.88.8.8 via 192.168.122.1 dev vmbr0 src 192.168.122.242 uid 0 
+    cache 

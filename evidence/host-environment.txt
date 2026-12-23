@@ -1,0 +1,23 @@
+NAME="CachyOS Linux"
+PRETTY_NAME="CachyOS"
+ID=cachyos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://cachyos.org/"
+DOCUMENTATION_URL="https://wiki.cachyos.org/"
+SUPPORT_URL="https://discuss.cachyos.org/"
+BUG_REPORT_URL="https://github.com/cachyos"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=cachyos
+Compiled against library: libvirt 12.10.0
+Using library: libvirt 12.10.0
+Using API: QEMU 12.10.0
+Running hypervisor: QEMU 11.1.4
+
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Model name:                              AMD Ryzen 5 5600H with Radeon Graphics
+CPU(s) scaling MHz:                      89%
+Virtualization:                          AMD-V
+NUMA node0 CPU(s):                       0-11

@@ -1,0 +1,12 @@
++ hostname
+debian-lab5
++ ping -c 4 10.10.10.20
+PING 10.10.10.20 (10.10.10.20) 56(84) bytes of data.
+64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=0.244 ms
+64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.398 ms
+64 bytes from 10.10.10.20: icmp_seq=3 ttl=64 time=0.536 ms
+64 bytes from 10.10.10.20: icmp_seq=4 ttl=64 time=0.544 ms
+
+--- 10.10.10.20 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3069ms
+rtt min/avg/max/mdev = 0.244/0.430/0.544/0.122 ms

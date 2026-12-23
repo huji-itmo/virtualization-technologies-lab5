@@ -1,0 +1,69 @@
++ cat /etc/debian_version
+13.8
++ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
++ ip -br address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens18            UP             10.10.10.10/24 fe80::be24:11ff:fe58:43d2/64 
++ ip route
+default via 10.10.10.1 dev ens18 onlink 
+10.10.10.0/24 dev ens18 proto kernel scope link src 10.10.10.10 
++ cat /etc/resolv.conf
+search lab5.local
+nameserver 1.1.1.1
++ ping -c 4 10.10.10.1
+PING 10.10.10.1 (10.10.10.1) 56(84) bytes of data.
+64 bytes from 10.10.10.1: icmp_seq=1 ttl=64 time=0.356 ms
+64 bytes from 10.10.10.1: icmp_seq=2 ttl=64 time=0.400 ms
+64 bytes from 10.10.10.1: icmp_seq=3 ttl=64 time=0.742 ms
+64 bytes from 10.10.10.1: icmp_seq=4 ttl=64 time=0.342 ms
+
+--- 10.10.10.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3047ms
+rtt min/avg/max/mdev = 0.342/0.460/0.742/0.164 ms
++ ping -c 4 77.88.8.8
+PING 77.88.8.8 (77.88.8.8) 56(84) bytes of data.
+64 bytes from 77.88.8.8: icmp_seq=1 ttl=52 time=19.0 ms
+64 bytes from 77.88.8.8: icmp_seq=2 ttl=52 time=47.3 ms
+64 bytes from 77.88.8.8: icmp_seq=3 ttl=52 time=25.2 ms
+64 bytes from 77.88.8.8: icmp_seq=4 ttl=52 time=21.8 ms
+
+--- 77.88.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3007ms
+rtt min/avg/max/mdev = 18.992/28.317/47.270/11.162 ms
++ ping -c 4 ya.ru
+PING ya.ru (5.255.255.242) 56(84) bytes of data.
+64 bytes from ya.ru (5.255.255.242): icmp_seq=1 ttl=52 time=19.5 ms
+64 bytes from ya.ru (5.255.255.242): icmp_seq=2 ttl=52 time=28.5 ms
+64 bytes from ya.ru (5.255.255.242): icmp_seq=3 ttl=52 time=36.3 ms
+64 bytes from ya.ru (5.255.255.242): icmp_seq=4 ttl=52 time=16.0 ms
+
+--- ya.ru ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 15.994/25.089/36.314/7.926 ms
++ traceroute -w 1 -m 15 77.88.8.8
+traceroute to 77.88.8.8 (77.88.8.8), 15 hops max, 60 byte packets
+ 1  10.10.10.1 (10.10.10.1)  0.690 ms  0.664 ms  0.652 ms
+ 2  192.168.122.1 (192.168.122.1)  0.642 ms  0.630 ms  0.618 ms
+ 3  192.168.1.1 (192.168.1.1)  5.402 ms  5.385 ms  5.368 ms
+ 4  * * *
+ 5  Router.sknt.ru (93.100.0.76)  5.731 ms  5.639 ms  5.521 ms
+ 6  AGG-M.GW1.sknt.ru (93.100.0.169)  5.431 ms  8.223 ms  8.179 ms
+ 7  K12-CORE (93.100.0.46)  8.140 ms  8.102 ms  8.045 ms
+ 8  * K12-CORE (185.37.128.144)  5.621 ms *
+ 9  87.248.235.122.pool.sknt.ru (87.248.235.122)  5.530 ms  5.451 ms  5.375 ms
+10  * * *
+11  * * *
+12  * * *
+13  * * *
+14  * * *
+15  * * *

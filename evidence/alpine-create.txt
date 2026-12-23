@@ -1,0 +1,21 @@
+NAME                                                         SIZE  
+local:vztmpl/alpine-3.24-default_20261105_amd64.tar.xz       3.30MB
+  Logical volume "vm-200-disk-0" created.
+  Logical volume pve/vm-200-disk-0 changed.
+Creating filesystem with 524288 4k blocks and 131072 inodes
+Filesystem UUID: a427123d-38b7-45c2-889e-19f2ddb46aa7
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+extracting archive '/var/lib/vz/template/cache/alpine-3.24-default_20261105_amd64.tar.xz'
+Total bytes read: 12103680 (12MiB, 80MiB/s)
+Detected container architecture: amd64
+arch: amd64
+cores: 1
+hostname: ct-test
+memory: 256
+nameserver: 1.1.1.1
+net0: name=eth0,bridge=vmbr1,gw=10.10.10.1,hwaddr=BC:24:11:46:15:B6,ip=10.10.10.20/24,type=veth
+ostype: alpine
+rootfs: local-lvm:vm-200-disk-0,size=2G
+swap: 0
+unprivileged: 1

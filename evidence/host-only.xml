@@ -1,0 +1,8 @@
+<network>
+  <name>lab5-hostonly</name>
+  <uuid>65d3b945-e676-4b5e-ad65-b551d19d7f59</uuid>
+  <bridge name='virbr-lab5' stp='on' delay='0'/>
+  <mac address='52:54:00:dc:b6:97'/>
+  <ip address='10.10.10.254' netmask='255.255.255.0'/>
+</network>
+
